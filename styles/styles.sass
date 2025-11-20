@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Gochi+Hand&display=swap')
+@import url('https://fonts.googleapis.com/css2?family=Freehand&display=swap')
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap')
+
+$base-font-size: 62.5%
+$change_colors_duration: 1s
+$layout_breakpoint_small: 510px
+
+@mixin on_hover
+  opacity: 0.8
+  transition: opacity 0.5s
+
+@mixin change_color
+  transition: color $change_colors_duration
+
+@mixin change_background_color
+  transition: background-color $change_colors_duration
+
+*
+  margin: 0
+  padding: 0
+
+html
+  font-size: $base-font-size
+  box-sizing: border-box
+
+body
+  display: flex
+  justify-content: center
+  align-items: center
+  height: 100vh
+  @include change_background_color
+  
+#quote-box
+  background-color: white
+  width: 45rem
+  padding: 3rem
+  border-radius: 4px
+  display: flex
+  flex-direction: column
+  justify-content: space-between
+  align-items: center
+
+  #text
+    font-family: 'Gochi Hand', cursive
+    font-size: 2.6rem
+    width: 90%
+    text-align: center
+    @include change_color
+  
+  #author
+    font-family:  'Freehand', cursive
+    font-size: 2.3rem
+    text-align: right
+    width: 80%
+    margin-top: 1rem
+    @include change_color
+  
+  #controls
+    margin-top: 3rem
+    width: 90%
+    display: flex
+    justify-content: space-between
+    align-items: center
+
+    button
+      font-family: 'Patrick Hand', cursive
+      font-size: 2.2rem
+      border: none
+      border-radius: 3px
+      padding: 0.5rem 1rem
+      color: white
+      @include change_background_color
+      &:hover
+        @include on_hover
+        @include change_background_color
+      
+    a
+      text-decoration: none
+      &:hover
+        @include on_hover
+      i
+        font-size: 3.9rem
+        @include change_color
+
+@media (max-width: $layout_breakpoint_small)
+  #quote-box
+    width: 80vw
+    padding: 1.5rem
+  
+    #text
+      width: 95%
+      font-size: 2.2rem
+  
+    #author
+      text-align: center
+      font-size: 2rem
+  
+    #controls
+      width: 95%
+
+      button
+        font-size: 1.8rem
